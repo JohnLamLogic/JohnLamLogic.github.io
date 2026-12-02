@@ -1148,7 +1148,7 @@
         </p>
         <p>
           Outside of research: <strong>IEEE Student Member</strong> · Quantum Computing Learning Group · Hackathon
-          Organizer &amp; Planner · VEX IQ Robotics Mentor &amp; Tournament Judge
+          Organizer · VEX IQ Robotics Mentor &amp; Tournament Judge
         </p>
       </div>
       <div>
@@ -1279,8 +1279,8 @@
         bitstreams.
       </p>
       <ul class="research-bullets">
-        <li>Designed and automated a MOKE measurement system using LabVIEW, SR865A lock-in amplifier at 255 Hz chopper
-          reference, and free-space optical alignment — improving sample throughput ~6× over prior manual workflow</li>
+        <li>Automated the MOKE measurement system in Python, driving the SR865A lock-in amplifier at a 255 Hz chopper
+          reference, and raising samples captured per session by over 500%</li>
         <li>Debugged AC/DC overload conditions in the lock-in amplifier chain caused by stray reflections in the
           optical path</li>
         <li>Architected FPGA pipeline to sample lock-in output, apply NIST SP 800-22 statistical validation, and stream
@@ -1448,13 +1448,13 @@
 
       <div class="project-card">
         <div class="project-header">
-          <div class="project-name">Digital Signal Processor</div>
+          <div class="project-name">Digital Signal Processing Suite</div>
           <span class="project-type type-hw">Complete</span>
         </div>
         <p class="project-desc">
-          Multi-project DSP series in VHDL, now complete: 7-segment hex display decoder (0–F, full behavioral case map),
-          FIR filtering, FFT, and signal analysis pipelines. The repository stays private until January 2027 for
-          educational reasons, as the coursework is still in active use.
+          Multi-stage DSP suite in VHDL covering display decoding, FIR filtering and FFT analysis, each stage verified
+          in simulation before going to hardware. The repository stays private until January 2027 for educational
+          reasons, as the coursework is still in active use.
         </p>
         <div class="project-tags">
           <span class="chip">VHDL</span><span class="chip">DSP</span><span class="chip">FIR</span><span class="chip">FFT</span>
@@ -1468,9 +1468,9 @@
           <span class="project-type type-hw">Complete</span>
         </div>
         <p class="project-desc">
-          16-bit RISC processor designed in Verilog on the Nexys 4 Artix-7, with 16 general-purpose registers, separate
-          256-word RAM and ROM, and a 16-instruction MIPS-style ISA (ADD/SUB/AND/XOR/SHL/SHR/BIZ/JAL) on a two-cycle
-          execute. Block-level testbenches reach full instruction-path coverage with zero synthesis timing violations.
+          Designed end to end, from datapath and control logic to a 16-instruction MIPS-style ISA with dedicated RAM
+          and ROM, on the Nexys 4 Artix-7. Every instruction path is verified in testbenches and synthesized to
+          hardware with no timing violations.
         </p>
         <div class="project-specs">
           <div>Board: Nexys 4 DDR (Artix-7)</div>
@@ -1617,54 +1617,49 @@
     <div class="exp-card">
       <div class="exp-header">
         <div>
-          <div class="exp-title">Optical Instrumentation &amp; Embedded Research Assistant — NanoMagnetoElectronics Lab</div>
-          <div class="exp-company">University of Miami</div>
-        </div>
-        <div class="exp-date">Aug 2025 – Apr 2026</div>
-      </div>
-      <ul class="exp-bullets">
-        <li>Designed embedded data acquisition system interfacing SR865A lock-in amplifier over RS-232 via PyVISA;
-          extended entropy capture throughput from ~640 to 4,000+ samples/session (~6× gain) for FPGA-based MOKE optical
-          pipeline</li>
-        <li>Synchronized I²C, SPI, UART, and RS-232 across SR865A, balanced photodetectors, and FPGA; diagnosed and
-          resolved AC/DC overload and 255 Hz chopper reference drift</li>
-        <li>Implemented Von Neumann debiasing and NIST SP 800-22 statistical test suite (15 tests); validated entropy
-          stream quality at p &gt; 0.01 across all tests with zero integrity failures</li>
-      </ul>
-    </div>
-
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-title">AI Benchmarking Research Assistant</div>
-          <div class="exp-company">University of Miami</div>
-        </div>
-        <div class="exp-date">Jan – Apr 2026</div>
-      </div>
-      <ul class="exp-bullets">
-        <li>Collaboratively designed and executed a 4-stage structured benchmarking study evaluating AI-assisted
-          development workflows across 3 LLM platforms (Claude, ChatGPT, Gemini); stages escalate from isolated
-          component generation to full-stack application builds</li>
-        <li>Evaluated output quality across all stages per platform — functional correctness, code structure, and system
-          integration — measuring prompt count, build time, and user satisfaction; presented findings at UM Computing Day
-          and the Research, Creativity &amp; Innovation Forum (RCIF) 2026</li>
-      </ul>
-    </div>
-
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-title">Teaching Assistant — ECE Department</div>
+          <div class="exp-title">Teaching Assistant, Digital Logic &amp; Embedded Systems</div>
           <div class="exp-company">University of Miami</div>
         </div>
         <div class="exp-date">Aug 2024 – May 2026</div>
       </div>
       <ul class="exp-bullets">
-        <li>Conducted 200+ individual code reviews for 100+ students in embedded C/C++ and digital logic (Verilog/VHDL);
-          diagnosed hardware-software integration bugs using oscilloscopes and logic analyzers, raising average project
-          completion rate by ~20%</li>
-        <li>Led weekly lab sessions on memory-mapped I/O, FSM implementation, and digital timing analysis; authored
-          reference materials adopted across 3 successive course sections</li>
+        <li>Led weekly lab sections for over 100 students, from writing the exercises to supervising benchwork.</li>
+        <li>Reviewed more than 200 student projects individually; average project completion rose by about 20%.</li>
+        <li>Authored reference material still used across three course sections.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Research Assistant, NanoMagLab</div>
+          <div class="exp-company">University of Miami</div>
+        </div>
+        <div class="exp-date">Aug 2025 – Apr 2026</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Automated the lab's optical measurement setup in Python, replacing a manual process and raising samples
+          captured per session by over 500%.</li>
+        <li>Diagnosed and corrected faults as they appeared in the measurement chain, from amplifier overload to
+          reference drift, so experiments could run unattended for a full session.</li>
+        <li>Supported a PhD researcher across day-to-day experiments, handling setup, measurement and troubleshooting
+          as the work required.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Research Assistant, AI Benchmarking</div>
+          <div class="exp-company">University of Miami</div>
+        </div>
+        <div class="exp-date">Jan – Apr 2026</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Co-designed a four-stage study comparing Claude, ChatGPT and Gemini on engineering tasks of increasing
+          complexity.</li>
+        <li>Evaluated each result for correctness and code structure, and recorded build time and usability across
+          platforms.</li>
       </ul>
     </div>
 
@@ -1672,17 +1667,14 @@
       <div class="exp-header">
         <div>
           <div class="exp-title">Implementation Consultant Intern</div>
-          <div class="exp-company">Fast Enterprises — Philadelphia, PA</div>
+          <div class="exp-company">Fast Enterprises</div>
         </div>
         <div class="exp-date">May – Aug 2025</div>
       </div>
       <ul class="exp-bullets">
-        <li>Optimized 15+ production SQL queries on a C# tax-processing platform serving the City of Philadelphia,
-          reducing average report generation time from ~8s to ~5s (~40% latency reduction)</li>
-        <li>Resolved 20+ critical C# defects in live production, eliminating all assigned client escalations; executed
-          100+ regression test plans with zero post-deployment failures across 15+ feature rollouts</li>
-        <li>Built backend policy logic in OOP C# and dynamic SQL, delivering 15+ client features including
-          multi-jurisdiction tax rule engines and automated audit trail generation</li>
+        <li>Optimized the City of Philadelphia's tax platform, reducing report generation time by about 40%.</li>
+        <li>Resolved 20% more production defects than peer interns, closing every issue assigned.</li>
+        <li>Delivered over 15 client features, including tax rules spanning multiple jurisdictions.</li>
       </ul>
     </div>
   </section>
@@ -1702,8 +1694,7 @@
           Deutschlandstipendium Scholar — sponsored by ams OSRAM / ams Sensors Germany GmbH
         </div>
         <div class="edu-detail" style="margin-top:0.4rem; color:var(--muted); font-size:0.8rem;">
-          Coursework: Fundamentals of Modern Optics, Structure of Matter, Introduction to Optical Modelling &amp;
-          Simulation, Experimental Optics Lab
+          Coursework in modern optics, optical modelling and laboratory work.
         </div>
       </div>
       <div style="text-align:center;">
@@ -1860,8 +1851,8 @@
           "ARIS ist ein hardwarebasierter echter Zufallszahlengenerator (TRNG), der seine Entropie aus Hysteresemessungen des magneto-optischen Kerr-Effekts (MOKE) an magnetischen Dünnschichtproben gewinnt. Das System koppelt einen Zweiphasen-Lock-in-Verstärker SR865A von Stanford Research mit FPGA-Verarbeitung und erzeugt kryptografisch prüfbare Zufallsbitströme.",
         "A structured 4-stage benchmarking study evaluating Claude, Cha":
           "Eine strukturierte vierstufige Benchmark-Studie, die Claude, ChatGPT und Gemini an Hardwareentwicklungsaufgaben steigender Komplexität bewertet — von einfacher RTL-Erzeugung bis zum mehrmoduligen FPGA-Systementwurf. Die Bewertung erfolgt manuell und beurteilt Korrektheit, Codestruktur und Integrationsqualität.",
-        "Designed and automated a MOKE measurement system using LabVIEW":
-          "Entwurf und Automatisierung eines MOKE-Messsystems mit LabVIEW, Lock-in-Verstärker SR865A bei 255 Hz Chopper-Referenz und Freistrahl-Justage — rund 6× höherer Probendurchsatz gegenüber dem vorherigen manuellen Ablauf",
+        "Automated the MOKE measurement system in Python, driving the":
+          "Das MOKE-Messsystem in Python automatisiert, den Lock-in-Verstärker SR865A bei 255 Hz Chopper-Referenz angesteuert und die Zahl der Messwerte pro Sitzung um über 500 % gesteigert",
         "Debugged AC/DC overload conditions in the lock-in amplifier ch":
           "Fehlersuche bei AC/DC-Überlastzuständen in der Lock-in-Verstärkerkette, verursacht durch Streureflexionen im Strahlengang",
         "Architected FPGA pipeline to sample lock-in output, apply NIST":
@@ -1886,9 +1877,11 @@
         /* projects */
         "Complete": "Abgeschlossen",
         "In Progress": "Laufend",
+        "Authored reference material still used across three course sections.":
+          "Referenzmaterialien verfasst, die weiterhin in drei Kursabschnitten eingesetzt werden.",
         "Full source release pending": "Vollständige Quellcode-Veröffentlichung steht aus",
-        "16-bit RISC processor designed in Verilog on the Nexys 4 Arti":
-          "16-Bit-RISC-Prozessor in Verilog auf dem Nexys 4 Artix-7, mit 16 Universalregistern, getrenntem RAM und ROM zu je 256 Wörtern und einem 16-Befehle-ISA im MIPS-Stil (ADD/SUB/AND/XOR/SHL/SHR/BIZ/JAL) bei zweistufiger Ausführung. Testbenches auf Blockebene erreichen vollständige Abdeckung aller Befehlspfade ohne Timing-Verletzungen in der Synthese.",
+        "Designed end to end, from datapath and control logic to a 16-":
+          "Von Grund auf entworfen: Datenpfad, Steuerlogik und ein 16-Befehle-ISA im MIPS-Stil mit eigenem RAM und ROM auf dem Nexys 4 Artix-7. Jeder Befehlspfad ist in Testbenches verifiziert und ohne Timing-Verletzungen synthetisiert.",
         "Registers: 16 general-purpose": "Register: 16 Universalregister",
         "Memory: 256-word RAM / 256-word ROM": "Speicher: RAM und ROM zu je 256 Wörtern",
         "ISA: 16 instructions, 2-cycle execute": "ISA: 16 Befehle, zweistufige Ausführung",
@@ -1905,8 +1898,8 @@
           "8-Bit-Binär-zu-zweistelliger-BCD-Wandler, der eine doppelte 7-Segment-LED-Anzeige (0–99) ansteuert, mit Überlauferkennung. Rein kombinatorischer Entwurf in VHDL.",
         "8-bit arithmetic calculator implemented in VHDL supporting add":
           "8-Bit-Rechenwerk in VHDL mit Addition, Subtraktion, Multiplikation und Division sowie 7-Segment-Ein-/Ausgabe auf FPGA-Hardware.",
-        "Multi-project DSP series in VHDL, now complete: 7-segment hex":
-          "Mehrteilige DSP-Reihe in VHDL, inzwischen abgeschlossen: 7-Segment-Hex-Decoder (0–F, vollständige Verhaltensbeschreibung), FIR-Filterung, FFT und Signalanalyse-Pipelines. Das Repository bleibt aus pädagogischen Gründen bis Januar 2027 privat, da die Aufgaben weiterhin im Lehrbetrieb verwendet werden.",
+        "Multi-stage DSP suite in VHDL covering display decoding, FIR":
+          "Mehrstufige DSP-Suite in VHDL mit Anzeigedecodierung, FIR-Filterung und FFT-Analyse; jede Stufe wurde vor dem Einsatz in Hardware in der Simulation verifiziert. Das Repository bleibt aus pädagogischen Gründen bis Januar 2027 privat, da die Aufgaben weiterhin im Lehrbetrieb verwendet werden.",
         "Complete buffered I/O layer (mio) built in C implementing myop":
           "Vollständige gepufferte E/A-Schicht (mio) in C mit myopen / myread / mywrite / mygetc / mygets / mygetline / myflush / myclose, konfigurierbaren Puffergrößen, drei Stream-Modi und globalen STDIN/STDOUT/STDERR-Wrappern. Keine Speicherlecks, geprüft mit Valgrind. Enthält eine voll funktionsfähige ./ls-Implementierung.",
         "Reverse Polish Notation calculator in C++ with a custom arbitr":
@@ -1935,35 +1928,37 @@
         "Latency: single clock cycle": "Latenz: ein Taktzyklus",
 
         /* experience */
-        "Optical Instrumentation & Embedded Research Assistant — NanoMa":
-          "Wissenschaftlicher Mitarbeiter für optische Messtechnik & eingebettete Systeme — NanoMagnetoElectronics Lab",
-        "AI Benchmarking Research Assistant": "Wissenschaftlicher Mitarbeiter — KI-Benchmarking",
-        "Teaching Assistant — ECE Department": "Tutor — Fachbereich Elektro- und Computertechnik",
-        "Implementation Consultant Intern": "Praktikant — Implementierungsberatung",
+        "Research Assistant, NanoMagLab":
+          "Forschungspraktikant, NanoMagLab",
+        "Research Assistant, AI Benchmarking":
+          "Forschungspraktikant, KI-Benchmarking",
+        "Teaching Assistant, Digital Logic & Embedded Systems":
+          "Lehrassistent, Digitaltechnik & Eingebettete Systeme",
+        "Implementation Consultant Intern": "Praktikant, Implementierungsberatung",
         "Aug 2025 – Apr 2026": "Aug. 2025 – Apr. 2026",
         "Jan – Apr 2026": "Jan. – Apr. 2026",
         "Aug 2024 – May 2026": "Aug. 2024 – Mai 2026",
         "May – Aug 2025": "Mai – Aug. 2025",
-        "Designed embedded data acquisition system interfacing SR865A l":
-          "Entwurf eines eingebetteten Datenerfassungssystems, das den Lock-in-Verstärker SR865A über RS-232 mittels PyVISA anbindet; Steigerung des Entropiedurchsatzes von ~640 auf über 4.000 Abtastwerte pro Sitzung (~6×) für die FPGA-basierte MOKE-Optikkette",
-        "Synchronized I²C, SPI, UART, and RS-232 across SR865A, balance":
-          "Synchronisation von I²C, SPI, UART und RS-232 zwischen SR865A, symmetrischen Photodetektoren und FPGA; Diagnose und Behebung von AC/DC-Überlast und 255-Hz-Chopper-Referenzdrift",
-        "Implemented Von Neumann debiasing and NIST SP 800-22 statistic":
-          "Implementierung der Von-Neumann-Entzerrung und der statistischen Testsuite NIST SP 800-22 (15 Tests); Validierung der Entropiequalität bei p > 0,01 in allen Tests ohne Integritätsfehler",
-        "Collaboratively designed and executed a 4-stage structured ben":
-          "Gemeinsamer Entwurf und Durchführung einer vierstufigen Benchmark-Studie zu KI-gestützten Entwicklungsabläufen auf 3 LLM-Plattformen (Claude, ChatGPT, Gemini); die Stufen reichen von einzelnen Komponenten bis zu vollständigen Full-Stack-Anwendungen",
-        "Evaluated output quality across all stages per platform — func":
-          "Bewertung der Ausgabequalität über alle Stufen und Plattformen hinweg — funktionale Korrektheit, Codestruktur und Systemintegration — mit Messung von Prompt-Anzahl, Bearbeitungszeit und Nutzerzufriedenheit; vorgestellt am UM Computing Day und beim Research, Creativity & Innovation Forum (RCIF) 2026",
-        "Conducted 200+ individual code reviews for 100+ students in em":
-          "Über 200 individuelle Code-Reviews für mehr als 100 Studierende in eingebettetem C/C++ und Digitaltechnik (Verilog/VHDL); Diagnose von Hardware-Software-Integrationsfehlern mit Oszilloskopen und Logikanalysatoren, wodurch die durchschnittliche Projektabschlussquote um rund 20 % stieg",
-        "Led weekly lab sessions on memory-mapped I/O, FSM implementati":
-          "Wöchentliche Laborübungen zu speicherabgebildeter E/A, Zustandsautomaten und digitaler Timing-Analyse; Erstellung von Referenzmaterialien, die in 3 aufeinanderfolgenden Kursdurchläufen eingesetzt wurden",
-        "Optimized 15+ production SQL queries on a C# tax-processing pl":
-          "Optimierung von über 15 Produktiv-SQL-Abfragen auf einer C#-Steuerplattform für die Stadt Philadelphia; Verkürzung der durchschnittlichen Berichtserstellung von ~8 s auf ~5 s (~40 % weniger Latenz)",
-        "Resolved 20+ critical C# defects in live production, eliminati":
-          "Behebung von über 20 kritischen C#-Fehlern im Produktivbetrieb und Abschluss aller zugewiesenen Kundeneskalationen; Durchführung von über 100 Regressionstestplänen ohne Fehler nach dem Deployment bei mehr als 15 Feature-Rollouts",
-        "Built backend policy logic in OOP C# and dynamic SQL, deliveri":
-          "Aufbau der Backend-Regellogik in objektorientiertem C# und dynamischem SQL; Auslieferung von über 15 Kundenfunktionen, darunter Steuerregel-Engines für mehrere Zuständigkeitsbereiche und automatisch erzeugte Prüfpfade",
+        "Automated the lab's optical measurement setup in Python, repl":
+          "Den optischen Messaufbau des Labors in Python automatisiert und damit einen manuellen Ablauf ersetzt; die Zahl der Messwerte pro Sitzung stieg um über 500 %.",
+        "Diagnosed and corrected faults as they appeared in the measur":
+          "Fehler in der Messkette diagnostiziert und behoben, von Verstärkerüberlast bis Referenzdrift, sodass Experimente eine ganze Sitzung lang unbeaufsichtigt laufen konnten.",
+        "Supported a PhD researcher across day-to-day experiments, han":
+          "Einen Doktoranden im täglichen Experimentierbetrieb unterstützt: Aufbau, Messung und Fehlersuche je nach Bedarf.",
+        "Co-designed a four-stage study comparing Claude, ChatGPT and":
+          "Eine vierstufige Studie mitentwickelt, die Claude, ChatGPT und Gemini an Ingenieuraufgaben steigender Komplexität vergleicht.",
+        "Evaluated each result for correctness and code structure, and":
+          "Jedes Ergebnis auf Korrektheit und Codestruktur geprüft sowie Bearbeitungszeit und Benutzbarkeit über alle Plattformen hinweg erfasst.",
+        "Led weekly lab sections for over 100 students, from writing t":
+          "Wöchentliche Laborübungen für über 100 Studierende geleitet, von der Erstellung der Aufgaben bis zur Betreuung im Labor.",
+        "Reviewed more than 200 student projects individually; average":
+          "Über 200 studentische Projekte einzeln begutachtet; die durchschnittliche Abschlussquote stieg um rund 20 %.",
+        "Optimized the City of Philadelphia's tax platform, reducing r":
+          "Die Steuerplattform der Stadt Philadelphia optimiert und die Berichtserstellung um rund 40 % beschleunigt.",
+        "Resolved 20% more production defects than peer interns, closi":
+          "20 % mehr Produktionsfehler behoben als die übrigen Praktikanten und jede zugewiesene Meldung abgeschlossen.",
+        "Delivered over 15 client features, including tax rules spanni":
+          "Über 15 Kundenfunktionen ausgeliefert, darunter Steuerregeln für mehrere Zuständigkeitsbereiche.",
 
         /* education */
         "M.Sc. Photonics": "M.Sc. Photonik",
@@ -1973,8 +1968,8 @@
         "Jena, Germany · Oct 2026 – Jul 2028 (expected)": "Jena, Deutschland · Okt. 2026 – Juli 2028 (voraussichtlich)",
         "Deutschlandstipendium Scholar — sponsored by ams OSRAM / ams S":
           "Deutschlandstipendiat — gefördert von ams OSRAM / ams Sensors Germany GmbH",
-        "Coursework: Fundamentals of Modern Optics, Structure of Matter":
-          "Lehrveranstaltungen: Fundamentals of Modern Optics, Structure of Matter, Introduction to Optical Modelling &amp; Simulation, Experimental Optics Lab",
+        "Coursework in modern optics, optical modelling and laboratory":
+          "Lehrveranstaltungen in moderner Optik, optischer Modellierung und Laborarbeit.",
         "Miami, FL · Aug 2023 – May 2026 · Ranked #1 in Computer Engine":
           "Miami, FL · Aug. 2023 – Mai 2026 · Jahrgangsbester in Computer Engineering",
         "Tau Beta Pi · Outstanding Student in Computer Engineering · Pr":
