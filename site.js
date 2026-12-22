@@ -45,6 +45,30 @@
     document.querySelectorAll('main>section[id]').forEach(function (s) { spy.observe(s); });
   }
 
+  /* ---------- email: many computers have no mail app set up, so a plain mailto link does nothing there.
+     With a mouse, offer copy, Gmail and the mail app; phones keep the direct link. ---------- */
+  var mailbox = $('mailbox'), opener = null;
+  if (mailbox && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    var addr = 'JohnathonRLamoreaux@gmail.com', copy = $('copy'), told = $('copied');
+    var closeMail = function (back) { if (mailbox.hidden) return; mailbox.hidden = true; if (back && opener) opener.focus(); };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="mailto:"]');
+      if (a && !mailbox.contains(a)) {
+        e.preventDefault(); if (!mailbox.hidden && opener === a) return closeMail();
+        opener = a; told.hidden = true; copy.hidden = false; mailbox.hidden = false;
+        var r = a.getBoundingClientRect(), h = mailbox.offsetHeight, below = r.bottom + h + 16 < innerHeight;
+        mailbox.style.left = Math.max(12, Math.min(r.left, innerWidth - mailbox.offsetWidth - 24)) + scrollX + 'px';
+        mailbox.style.top = (below ? r.bottom + 8 : r.top - h - 8) + scrollY + 'px';
+        copy.focus({ preventScroll: true });
+      } else if (!mailbox.contains(e.target)) closeMail();
+    });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMail(true); });
+    copy.onclick = function () {
+      var done = function () { copy.hidden = true; told.hidden = false; }, pick = function () { var r = document.createRange(); r.selectNodeContents($('addr')); var g = getSelection(); g.removeAllRanges(); g.addRange(r); };
+      if (navigator.clipboard) navigator.clipboard.writeText(addr).then(done, pick); else pick();
+    };
+  }
+
   /* ---------- analytics: nothing loads from Google until the visitor says yes ---------- */
   var GA = 'G-FHGCM4R4YW', box = $('consent');
   function loadGA() {

@@ -195,3 +195,12 @@ footer p{margin-right:auto}
 .consent button:hover{background:#e4ddff}
 footer button{padding:0;color:inherit;text-decoration:underline;text-underline-offset:.22em}
 @media print{.consent{display:none}}
+
+/* email menu on computers */
+.mailbox{position:absolute;z-index:16;width:20.5rem;background:#fff;color:#17112f;box-shadow:0 10px 36px rgba(16,11,40,.4);padding:14px 0 8px;font-size:1rem}
+.mailbox[hidden],.mailbox [hidden]{display:none}
+.mailbox p{padding:0 18px 8px;font-weight:600;user-select:all}
+.mailbox a,.mailbox button,.mailbox span{display:block;width:100%;min-height:44px;line-height:44px;padding:0 18px;text-align:left;text-decoration:none;color:#17112f}
+.mailbox a:hover,.mailbox button:hover{background:#e4ddff}
+.mailbox span{color:#0a6b4e;font-weight:600}
+@media print{.mailbox{display:none}}
