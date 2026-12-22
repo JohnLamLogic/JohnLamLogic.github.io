@@ -45,6 +45,31 @@
     document.querySelectorAll('main>section[id]').forEach(function (s) { spy.observe(s); });
   }
 
+  /* ---------- analytics: nothing loads from Google until the visitor says yes ---------- */
+  var GA = 'G-FHGCM4R4YW', box = $('consent');
+  function loadGA() {
+    if (window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', GA);
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+    document.head.appendChild(s);
+  }
+  function clearGA() {
+    window['ga-disable-' + GA] = true;
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (n.indexOf('_ga') === 0) ['', ';domain=.' + location.hostname].forEach(function (d) { document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + d; });
+    });
+  }
+  if (get('consent') === 'yes') loadGA();
+  else if (box && get('consent') !== 'no') box.hidden = false;
+  if (box) {
+    $('yes').onclick = function () { put('consent', 'yes'); box.hidden = true; window['ga-disable-' + GA] = false; loadGA(); };
+    $('no').onclick = function () { put('consent', 'no'); box.hidden = true; clearGA(); };
+    $('cookies').onclick = function () { box.hidden = false; $('yes').focus(); };
+  }
+
   /* ---------- the optics ----------
      A Pellin-Broca prism (angles 90/75/135/60) in N-SF10 glass. Each colour is traced with Snell's law and
      total internal reflection, using the Schott Sellmeier coefficients; K stretches the dispersion so the
@@ -212,7 +237,7 @@
   /* ---------- the Etch-A-Sketch project, playable ---------- */
   var et = $('etch');
   if (et) {
-    var c = et.getContext('2d'), last = null, X = 160, box = et.getBoundingClientRect(), Y = Math.round(X * box.height / box.width) || 74;
+    var c = et.getContext('2d'), last = null, X = 160, pad = et.getBoundingClientRect(), Y = Math.round(X * pad.height / pad.width) || 74;
     et.width = X; et.height = Y;                                              /* 1 bit per pixel, like the FPGA frame buffer */
     /* one unbroken line, as the toy demands: in from the left, around a chip and its pins, out to the right */
     var mx = X / 2, my = Y >> 1, r = Math.min(24, my - 12), seed = [[0, my], [mx - r, my]], pins = function () {
